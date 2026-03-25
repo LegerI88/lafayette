@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scénario Pédagogique – Best Western La Fayette – 1ère Métiers de l'Accueil</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8972a;
+    --gold-light: #f5e9c0;
+    --dark: #1a1610;
+    --dark2: #2d2618;
+    --cream: #faf7f0;
+    --warm: #fff9ee;
+    --pole1: #1a5276;
+    --pole2: #145a32;
+    --pole3: #6e2f8a;
+  --pole4: #b45309;
+    --text: #1f1f1f;
+    --muted: #7a6f5a;
+    --border: #e8dfc8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(184,151,42,0.04) 40px,
+      rgba(184,151,42,0.04) 80px
+    );
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 32px 26px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-box {
+    background: var(--gold);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    text-align: center;
+    line-height: 1.4;
+    min-width: 90px;
+  }
+  .logo-box .stars { font-size: 0.75rem; letter-spacing: 2px; }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    color: white;
+  }
+  .header-text h1 span { color: var(--gold); }
+  .header-text .subtitle {
+    font-size: 0.92rem;
+    font-weight: 300;
+    opacity: 0.82;
+    margin-top: 5px;
+  }
+  .header-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(184,151,42,0.2);
+    border: 1px solid rgba(184,151,42,0.4);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--gold-light);
+  }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--dark2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+    padding: 13px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+    text-transform: uppercase;
+  }
+  .nav-btn:hover { color: white; background: rgba(255,255,255,0.05); }
+  .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* MAIN */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* COMPANY CARD */
+  .company-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--gold);
+  }
+  .company-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .company-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  @media(max-width:650px){ .company-grid { grid-template-columns: 1fr; } }
+  .info-block {
+    background: var(--warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--gold);
+  }
+  .info-block .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .info-block .value { font-size: 0.93rem; font-weight: 400; }
+  .source-note {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 14px;
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+
+  /* STUDENT CONTEXT */
+  .student-context {
+    background: linear-gradient(135deg, #fffdf5 0%, #fff8e1 100%);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 24px;
+  }
+  .student-context h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .student-context strong { color: var(--dark); }
+
+  /* POLE HEADER */
+  .pole-header {
+    background: white;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .pole-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 1;
+    min-width: 58px;
+  }
+  .p1 .pole-number { color: var(--pole1); }
+  .p2 .pole-number { color: var(--pole2); }
+  .p3 .pole-number { color: var(--pole3); }
+  .pole-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+  .pole-header p { color: var(--muted); font-size: 0.88rem; }
+
+  /* MISSION */
+  .mission {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .mission-header {
+    padding: 16px 22px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .p1 .mission-header { background: var(--pole1); }
+  .p2 .mission-header { background: var(--pole2); }
+  .p3 .mission-header { background: var(--pole3); }
+  .mission-num {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.7rem;
+    opacity: 0.65;
+    min-width: 30px;
+  }
+  .mission-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.08rem;
+  }
+  .mission-header .sub { font-size: 0.8rem; opacity: 0.8; margin-top: 2px; font-weight: 300; }
+  .mission-tag {
+    margin-left: auto;
+    background: rgba(255,255,255,0.18);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .toggle-icon { margin-left: 8px; font-size: 1rem; transition: transform 0.25s; }
+  .mission.open .toggle-icon { transform: rotate(180deg); }
+  .mission-body { display: none; }
+  .mission.open .mission-body { display: block; }
+
+  .mission-block {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mission-block:last-child { border-bottom: none; }
+
+  .block-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .block-title.contexte { color: #9a6b00; }
+  .block-title.taches { color: #0a4275; }
+  .block-title.ressources { color: #0d5c30; }
+  .block-title.annexe { color: #5b1f80; }
+  .block-title.auto { color: #8b0000; }
+
+  .context-box {
+    background: #fffbeb;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+  }
+  .bubble {
+    background: white;
+    border: 1px solid #e8d5a0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-style: italic;
+    color: #7a5a00;
+    font-size: 0.9rem;
+  }
+  .bubble::before { content: '💬 '; }
+
+  ol.taches-list { padding-left: 20px; margin-top: 4px; }
+  ol.taches-list li { margin-bottom: 8px; font-size: 0.92rem; }
+  ol.taches-list li strong { color: var(--dark2); }
+
+  .ressource-item {
+    background: #f0fff4;
+    border: 1px solid #b7e4c7;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .ressource-item .res-title { font-weight: 700; color: #0d5c30; margin-bottom: 5px; }
+  .ressource-item ul { padding-left: 16px; color: #374151; }
+  .ressource-item ul li { margin-bottom: 3px; }
+
+  /* ANNEXES */
+  .annexe-box {
+    border: 2px dashed #c39bd3;
+    border-radius: 10px;
+    padding: 14px 18px;
+    background: #fdf5ff;
+    margin-bottom: 10px;
+  }
+  .annexe-box .ann-title { font-weight: 700; color: #5b1f80; margin-bottom: 8px; font-size: 0.9rem; }
+  table.annexe-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    margin-top: 6px;
+  }
+  table.annexe-table th {
+    background: #ede0f7;
+    color: #4a0080;
+    font-weight: 700;
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid #d8b4fe;
+  }
+  table.annexe-table td {
+    padding: 8px 12px;
+    border: 1px solid #e9d8fd;
+    vertical-align: top;
+  }
+  table.annexe-table tr:nth-child(even) td { background: #faf5ff; }
+  .ligne-vide { height: 30px; }
+
+  /* AUTOÉVAL */
+  .autoeval-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    margin-top: 8px;
+  }
+  .autoeval-table th {
+    background: #fff0f0;
+    color: #8b0000;
+    font-weight: 700;
+    padding: 9px 12px;
+    text-align: left;
+    border: 1px solid #fca5a5;
+  }
+  .autoeval-table th.check-col { text-align: center; width: 80px; }
+  .autoeval-table td {
+    padding: 8px 12px;
+    border: 1px solid #fee2e2;
+    font-size: 0.87rem;
+  }
+  .autoeval-table td.check-col { text-align: center; vertical-align: middle; }
+  .autoeval-table tr:nth-child(even) td { background: #fff8f8; }
+
+  .check-cell { display: flex; gap: 5px; justify-content: center; align-items: center; }
+  .check-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    background: white;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 700;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-btn:hover { transform: scale(1.1); }
+  .check-btn.oui { background: #16a34a; border-color: #16a34a; color: white; }
+  .check-btn.part { background: #f59e0b; border-color: #f59e0b; color: white; }
+  .check-btn.non { background: #dc2626; border-color: #dc2626; color: white; }
+
+  .eval-legend { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+  .eval-legend span { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.oui { background: #16a34a; }
+  .dot.part { background: #f59e0b; }
+  .dot.non { background: #dc2626; }
+
+  .print-btn {
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-bottom: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .print-btn:hover { background: var(--dark2); }
+
+  .disclaimer {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: #f3f0e8;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 20px;
+    border-left: 3px solid var(--gold);
+  }
+
+  @media print {
+    .nav-bar, .print-btn { display: none !important; }
+    .section { display: block !important; }
+    .mission-body { display: block !important; }
+    .toggle-icon { display: none; }
+    body { font-size: 12px; }
+    .mission { break-inside: avoid; }
+  }
+  /* CELLULES ÉDITABLES */
+  .editable {
+    background: #fffef5 !important;
+    border: 1.5px dashed #f59e0b !important;
+    border-radius: 4px;
+    min-height: 32px;
+    cursor: text;
+    transition: all 0.2s;
+    outline: none;
+    padding: 6px 10px !important;
+  }
+  .editable:focus {
+    background: #fffff0 !important;
+    border-color: #d97706 !important;
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+  }
+  .editable:empty::before {
+    content: attr(data-placeholder);
+    color: #bfaa70;
+    font-style: italic;
+    font-size: 0.82rem;
+    pointer-events: none;
+  }
+  @media print {
+    .editable {
+      border: 1px solid #ccc !important;
+      background: white !important;
+      box-shadow: none !important;
+      min-height: 28px;
+    }
+    .editable:empty::before { display: none; }
+  }
+
+  .p4 .pole-number { color: var(--pole4); }
+  .p4 .mission-header { background: var(--pole4); }
+  .nav-btn.p4.active { border-bottom-color: var(--pole4); }
+  .pole-header.p4 { border-left: 4px solid var(--pole4); }
+
+  /* CHAMPS RÉPONSE TÂCHES */
+  .tache-response {
+    margin: 6px 0 12px 0;
+    min-height: 60px;
+    background: #f0f9ff !important;
+    border: 1.5px dashed #38bdf8 !important;
+    border-radius: 6px;
+    padding: 8px 12px !important;
+    font-size: 0.88rem;
+    color: #1e3a5f;
+  }
+  .tache-response:focus {
+    background: #e0f2fe !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.15);
+  }
+  .tache-response:empty::before {
+    content: attr(data-placeholder);
+    color: #7ab8d4;
+    font-style: italic;
+    font-size: 0.82rem;
+    pointer-events: none;
+  }
+  @media print {
+    .tache-response {
+      border: 1px solid #bde0f7 !important;
+      background: #f8fcff !important;
+      box-shadow: none !important;
+      min-height: 50px;
+    }
+    .tache-response:empty::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-box">
+      <div>BEST WESTERN</div>
+      <div style="font-size:0.75rem; font-weight:400; margin-top:2px;">La Fayette</div>
+      <div class="stars">★★★★</div>
+    </div>
+    <div class="header-text">
+      <h1>Scénario Pédagogique – <span>Best Western Plus La Fayette Hôtel & Spa</span></h1>
+      <div class="subtitle">1re Bac Pro Métiers de l'Accueil · Mme LÉGER Isabelle, enseignante Éco-Gestion</div>
+      <div class="header-badges">
+        <span class="badge">🏨 Hôtellerie 4 étoiles – Épinal</span>
+        <span class="badge">3 Pôles · 9 Missions</span>
+        <span class="badge">Jeux de rôle & Situations pro</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('entreprise',this)">🏨 L'établissement</button>
+    <button class="nav-btn" onclick="showSection('pole1',this)">Pôle 1 – Accueil & Réception</button>
+    <button class="nav-btn" onclick="showSection('pole2',this)">Pôle 2 – Information & Services</button>
+    <button class="nav-btn" onclick="showSection('pole3',this)">Pôle 3 – Situations délicates</button>
+    <button class="nav-btn p4" onclick="showSection('pole4',this)">Pôle 4 – Éco-Droit</button>
+  </div>
+</div>
+
+<div class="main">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;"><button class="print-btn" onclick="window.print()">🖨️ Imprimer</button><button class="print-btn" style="background:#16a34a;" onclick="savePDF()">💾 Sauvegarder en PDF</button></div>
+
+  <!-- ===== ENTREPRISE ===== -->
+  <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px 16px;margin-bottom:22px;font-size:0.82rem;color:#166534;"><strong>💡 Conseil :</strong> Sauvegarde ton travail en cliquant sur <strong>"Sauvegarder en PDF"</strong>. Dans la fenêtre qui s'ouvre, choisis <strong>"Enregistrer en PDF"</strong> comme imprimante. Tes réponses seront conservées !</div>
+  <div class="section active" id="entreprise">
+
+    <div class="company-card">
+      <h2>🏨 Best Western Plus La Fayette Hôtel & Spa – Épinal</h2>
+      <p>Le Best Western Plus La Fayette est un hôtel 4 étoiles situé à Épinal, dans les Vosges. Il propose des séjours haut de gamme aussi bien pour les voyageurs d'affaires que pour les touristes, avec un spa, un restaurant et plusieurs salles de séminaire.</p>
+      <div class="company-grid">
+        <div class="info-block">
+          <div class="label">Adresse</div>
+          <div class="value">3 Rue de la Bazaine, Le Saut-le-Cerf, 88000 Épinal</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Téléphone</div>
+          <div class="value">03 29 81 15 15</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Classement</div>
+          <div class="value">4 étoiles – Best Western Plus (groupe BWH Hotels)</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Nombre de chambres</div>
+          <div class="value">59 chambres confortables et climatisées</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Réception</div>
+          <div class="value">Ouverte tous les jours (accueil continu)</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Restaurant</div>
+          <div class="value">Ouvert midi et soir (cuisine française traditionnelle) – fermé dimanche soir</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Espace bien-être</div>
+          <div class="value">Spa, piscine chauffée intérieure, bain à remous, sauna, hammam, salle de fitness</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Salles de réunion</div>
+          <div class="value">5 salles climatisées – capacité 10 à 120 personnes</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Services inclus</div>
+          <div class="value">Parking gratuit, WiFi, petit-déjeuner buffet, bagagerie</div>
+        </div>
+        <div class="info-block">
+          <div class="label">Clientèle principale</div>
+          <div class="value">Voyageurs d'affaires, touristes, séminaires d'entreprise</div>
+        </div>
+      </div>
+      <div class="source-note">
+        ✅ Sources vérifiées : epinalhotellafayette.com, booking.com, tripadvisor.fr (2024-2025).
+        ⚠️ Éléments fictifs pour le scénario : noms des collègues et tuteur/tutrice, dialogues des clients, certains tarifs de chambres (utilisés uniquement à titre d'exercice).
+      </div>
+    </div>
+
+    <div class="student-context">
+      <h3>🎒 Ton rôle dans ce scénario</h3>
+      <p>Tu effectues ton stage de <strong>1re Bac Pro Métiers de l'Accueil</strong> au <strong>Best Western Plus La Fayette</strong> à Épinal.</p>
+      <p style="margin-top:6px;">Ton tuteur s'appelle <strong>M. Thomas Marchal</strong>, Chef de Réception depuis 7 ans. Il est exigeant mais très pédagogue. Il t'a confié le poste d'accueil du matin (7h-14h) et compte sur toi pour représenter l'image de l'hôtel.</p>
+      <p style="margin-top:6px;">Chaque mission va te placer dans une <strong>situation réelle de la réception</strong>. Lis bien le contexte, joue le jeu et complète tes grilles d'autoévaluation avec honnêteté !</p>
+      <p style="margin-top:10px;">👉 <strong>Rappel : dans un hôtel 4 étoiles, chaque interaction compte. Le sourire, la tenue et le vocabulaire professionnel sont essentiels !</strong></p>
+    </div>
+  </div>
+
+  <!-- ===== PÔLE 1 ===== -->
+  <div class="section" id="pole1">
+    <div class="pole-header p1">
+      <div class="pole-number">01</div>
+      <div>
+        <h2>Accueil & Réception</h2>
+        <p>Compétences travaillées : accueillir un client à la réception, réaliser un check-in, gérer plusieurs clients simultanément, adopter une posture et un vocabulaire professionnels.</p>
+      </div>
+    </div>
+
+    <!-- MISSION 1.1 -->
+    <div class="mission p1">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M1</span>
+        <div>
+          <h3>Bonjour et bienvenue ! – Le check-in d'un client</h3>
+          <div class="sub">Jeu de rôle · Arrivée client · Check-in</div>
+        </div>
+        <span class="mission-tag">Check-in</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Il est <strong>14h30</strong>, un client arrive à la réception avec sa valise. Il s'appelle <strong>M. Gérard Petit</strong>, 52 ans, cadre commercial. Il a réservé une chambre double supérieure pour 2 nuits via Booking.com. Il semble fatigué après un long trajet depuis Paris.</p>
+            <div class="bubble">"Bonjour, j'ai une réservation au nom de Petit, normalement pour 2 nuits."</div>
+            <p style="margin-top:8px;">Tu es seul(e) à la réception. M. Marchal t'observe discrètement depuis le bureau.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Accueille M. Petit avec la formule d'accueil adaptée à un hôtel 4 étoiles (Ressource 1).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Effectue le check-in en suivant les 6 étapes de la procédure (Ressource 2).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Informe-le des services de l'hôtel en 3 phrases maximum (spa, restaurant, parking).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 4 :</strong> Remets-lui sa clé de chambre avec les informations essentielles.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 5 :</strong> Complète l'annexe A1 : la fiche d'arrivée client.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 1 – Vocabulaire et formules d'un hôtel 4 étoiles</div>
+            <ul>
+              <li>❌ À éviter : "C'est quoi votre nom ?", "Ouais", "Ok", "Pas de souci"</li>
+              <li>✅ À utiliser : "Bonjour Monsieur, bienvenue au Best Western La Fayette", "Je vous en prie", "Certainement", "Avec plaisir", "Permettez-moi de…"</li>
+              <li>Toujours vouvoyer · Toujours sourire · Maintenir le contact visuel</li>
+              <li>Se présenter : "Je suis [prénom], votre réceptionniste ce soir"</li>
+            </ul>
+          </div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 2 – Les 6 étapes du check-in hôtelier</div>
+            <ul>
+              <li><strong>1.</strong> Accueillir chaleureusement et demander le nom de la réservation</li>
+              <li><strong>2.</strong> Rechercher la réservation dans le logiciel (ou simuler)</li>
+              <li><strong>3.</strong> Demander une pièce d'identité et une empreinte bancaire</li>
+              <li><strong>4.</strong> Confirmer les informations : type de chambre, nuitées, petit-déjeuner inclus ou non</li>
+              <li><strong>5.</strong> Informer des services et horaires clés (restaurant, spa, petit-déjeuner)</li>
+              <li><strong>6.</strong> Remettre la clé et indiquer la chambre : "Votre chambre est la 214, au 2e étage. L'ascenseur est sur votre gauche."</li>
+            </ul>
+          </div>
+          <div class="ressource-item">
+            <div class="res-title">🏨 Ressource 3 – Informations pratiques de l'hôtel (à mémoriser)</div>
+            <ul>
+              <li>Petit-déjeuner buffet : 7h00 – 10h00, salle de restaurant au rez-de-chaussée</li>
+              <li>Restaurant : midi 12h-13h30 / soir 19h-21h30 (fermé dimanche soir)</li>
+              <li>Spa & piscine : 8h00 – 21h00 (accès libre pour les clients de l'hôtel)</li>
+              <li>Check-out : avant 12h00 / Check-in : à partir de 14h00</li>
+              <li>Parking privé gratuit – accès par la sortie côté nord du hall</li>
+              <li>WiFi gratuit – réseau : Lafayette_Guest – mot de passe remis avec la clé</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe A1 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe A1 – Fiche d'arrivée client</div>
+            <table class="annexe-table">
+              <tr><th>Champ</th><th>Information</th></tr>
+              <tr><td>Nom du client</td><td>M. Gérard Petit</td></tr>
+              <tr><td>Type de chambre</td><td>Chambre double supérieure</td></tr>
+              <tr><td>Nombre de nuitées</td><td>2 nuits</td></tr>
+              <tr><td>Date d'arrivée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Date de départ prévue</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Numéro de chambre attribuée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Petit-déjeuner inclus ? (Oui/Non)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Services présentés au client</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Formule d'accueil utilisée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Formule de remise de clé utilisée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 1.1</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai utilisé une formule d'accueil professionnelle (4 étoiles)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai suivi les 6 étapes du check-in dans l'ordre</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai présenté 3 services de l'hôtel</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai remis la clé avec le numéro de chambre et l'orientation</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Je me suis exprimé(e) avec le vocabulaire adapté (pas de "ok", "ouais"...)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété la fiche d'arrivée (annexe A1)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION 1.2 -->
+    <div class="mission p1">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M2</span>
+        <div>
+          <h3>Deux clients à la fois – Gérer l'attente à la réception</h3>
+          <div class="sub">Jeu de rôle · Gestion simultanée · Priorités</div>
+        </div>
+        <span class="mission-tag">Gestion flux</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Il est <strong>9h15</strong>. Tu es seul(e) à la réception. Tu es en train de faire le check-out (départ) de Mme Fontaine quand une deuxième cliente arrive et attend derrière elle, visiblement impatiente. Elle regarde ostensiblement sa montre.</p>
+            <div class="bubble">Mme Fontaine : "Et donc, j'aurais une note détaillée s'il vous plaît ? Je dois tout justifier pour mes frais professionnels…"</div>
+            <div class="bubble" style="margin-top:6px; border-color:#fcd34d;">Cliente en attente : "Excusez-moi, j'ai un taxi dans 5 minutes..."</div>
+            <p style="margin-top:8px;">Tu dois gérer les deux simultanément sans faire sentir à l'une ou l'autre qu'elle est ignorée.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Reconnaître visuellement la 2e cliente (regard + geste) sans interrompre Mme Fontaine.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Placer une formule d'attente professionnelle pour la 2e cliente (Ressource 4).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Terminer rapidement le check-out de Mme Fontaine en lui fournissant sa note.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 4 :</strong> Prendre en charge la 2e cliente immédiatement après.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 5 :</strong> Rédiger dans l'annexe A2 le dialogue complet de cette situation (les deux échanges).</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 4 – Gérer plusieurs clients : les règles d'or</div>
+            <ul>
+              <li>Ne jamais ignorer un client qui attend : un regard et un hochement de tête suffisent à lui signifier "je vous ai vu"</li>
+              <li>Formule d'attente : "Je suis à vous dans un instant, Madame. Je vous remercie de votre patience."</li>
+              <li>Accélérer (sans bâcler) le traitement du client en cours</li>
+              <li>Dès que c'est possible : "Madame, je suis à vous. Comment puis-je vous aider ?"</li>
+              <li>En cas d'attente longue : proposer un siège, un café</li>
+            </ul>
+          </div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 5 – Le check-out (départ) en 4 étapes</div>
+            <ul>
+              <li><strong>1.</strong> Récupérer la clé de chambre</li>
+              <li><strong>2.</strong> Vérifier les consommations supplémentaires (minibar, spa, restaurant)</li>
+              <li><strong>3.</strong> Présenter et expliquer la note</li>
+              <li><strong>4.</strong> Encaisser le règlement + souhaiter un bon retour : "Nous espérons vous revoir bientôt au Lafayette."</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe A2 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe A2 – Dialogue reconstitué (2 échanges simultanés)</div>
+            <table class="annexe-table">
+              <tr><th>Qui ?</th><th>Ce qui a été dit</th></tr>
+              <tr><td>Mme Fontaine</td><td>"Et donc, j'aurais une note détaillée s'il vous plaît ?"</td></tr>
+              <tr><td>Moi → Mme Fontaine</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Moi → 2e cliente (geste + formule d'attente)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Moi → Mme Fontaine (check-out rapide)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Mme Fontaine (départ)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Moi → 2e cliente (prise en charge)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 1.2</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai reconnu la 2e cliente sans interrompre Mme Fontaine</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai utilisé une formule d'attente professionnelle</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai terminé le check-out de Mme Fontaine correctement (4 étapes)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai pris en charge la 2e cliente immédiatement après</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété l'annexe A2 (dialogue des 2 échanges)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION 1.3 -->
+    <div class="mission p1">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M3</span>
+        <div>
+          <h3>Le client étranger – Accueil en anglais à la réception</h3>
+          <div class="sub">Jeu de rôle · Anglais professionnel · Communication interculturelle</div>
+        </div>
+        <span class="mission-tag">Anglais pro</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Un couple britannique arrive à la réception. Ils ne parlent pas français. M. James Clark a réservé une chambre pour 3 nuits. Il tend son téléphone avec la confirmation de réservation.</p>
+            <div class="bubble">"Hello! We have a booking, name is Clark, for three nights. Could you check us in please?"</div>
+            <p style="margin-top:8px;">Tu dois effectuer le check-in <strong>entièrement en anglais</strong>, avec professionnalisme, même si tu ne te sens pas à l'aise. L'essentiel : sourire, être clair(e), et utiliser les formules de base !</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Accueille le couple en anglais avec une formule d'accueil professionnelle (Ressource 6).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Effectue les 6 étapes du check-in en anglais (utilise les phrases de la Ressource 6).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Présente 2 services de l'hôtel en anglais (spa, restaurant ou parking).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 4 :</strong> Complète l'annexe A3 : le lexique bilingue du check-in que tu as utilisé.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 6 – Phrases clés pour le check-in en anglais</div>
+            <ul>
+              <li>"Welcome to the Best Western La Fayette, my name is [prénom]. How can I help you?"</li>
+              <li>"Could I have your name please?" / "May I see your ID and a credit card?"</li>
+              <li>"I can confirm your reservation: a double room for 3 nights."</li>
+              <li>"Breakfast is served from 7 to 10am in the restaurant."</li>
+              <li>"Our spa and pool are open from 8am to 9pm – free for hotel guests."</li>
+              <li>"Here is your room key. Your room is number [X], on the [Y] floor. The elevator is on your left."</li>
+              <li>"Please don't hesitate to call the front desk if you need anything. Enjoy your stay!"</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe A3 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe A3 – Mon lexique bilingue du check-in</div>
+            <table class="annexe-table">
+              <tr><th>Français</th><th>Anglais (ma formule)</th></tr>
+              <tr><td>Bienvenue à l'hôtel</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Puis-je avoir votre nom ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Voici votre clé de chambre</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Le petit-déjeuner est servi de 7h à 10h</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>L'ascenseur est sur votre gauche</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Bon séjour !</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 1.3</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai accueilli le couple en anglais avec une formule adaptée</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai effectué les étapes du check-in entièrement en anglais</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai présenté 2 services de l'hôtel en anglais</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai gardé le sourire malgré la difficulté de la langue</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété le lexique bilingue (annexe A3)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PÔLE 2 ===== -->
+  <div class="section" id="pole2">
+    <div class="pole-header p2">
+      <div class="pole-number">02</div>
+      <div>
+        <h2>Information & Services aux clients</h2>
+        <p>Compétences travaillées : renseigner un client sur les services de l'hôtel et de la ville, gérer une demande spéciale, traiter une réservation par téléphone, communiquer à l'écrit de façon professionnelle.</p>
+      </div>
+    </div>
+
+    <!-- MISSION 2.1 -->
+    <div class="mission p2">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M1</span>
+        <div>
+          <h3>Le guide touristique – Renseigner sur Épinal et ses environs</h3>
+          <div class="sub">Jeu de rôle · Information touristique</div>
+        </div>
+        <span class="mission-tag">Info touristique</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Une famille arrive pour un week-end de tourisme à Épinal. Les parents (M. et Mme Aubert) et leurs 2 enfants de 8 et 12 ans viennent de Strasbourg. Après leur check-in, ils reviennent à la réception pour des conseils.</p>
+            <div class="bubble">"On ne connaît pas du tout Épinal. Qu'est-ce qu'on peut faire avec des enfants ? On a tout le week-end, samedi et dimanche."</div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Propose-leur 3 activités adaptées à une famille avec enfants à Épinal et ses environs (Ressource 7).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Recommande-leur 1 restaurant à proximité de l'hôtel pour le dîner du samedi soir.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Informe-les des services famille disponibles à l'hôtel (spa, petit-déjeuner, etc.).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 4 :</strong> Complète l'annexe B1 : le programme week-end que tu leur remets.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">🗺️ Ressource 7 – Activités touristiques à Épinal et environs (sources vérifiées)</div>
+            <ul>
+              <li><strong>Imagerie d'Épinal</strong> – musée et atelier de la célèbre imagerie, activités pour enfants – 42 quai de Dogneville, Épinal</li>
+              <li><strong>Parc du Cours</strong> – grand parc en centre-ville, aires de jeux, promenades au bord de la Moselle</li>
+              <li><strong>Base de loisirs de Bouzey</strong> – lac avec plage, pédalos, activités nautiques (environ 20 min d'Épinal)</li>
+              <li><strong>Gérardmer</strong> – lac des Vosges, activités plein air, forêt (environ 45 min d'Épinal)</li>
+              <li><strong>Office de Tourisme d'Épinal</strong> – 6 place Saint-Goëry – documentation gratuite disponible à la réception</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe B1 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe B1 – Programme week-end famille à remettre aux clients</div>
+            <table class="annexe-table">
+              <tr><th>Moment</th><th>Activité proposée</th><th>Infos pratiques (lieu, durée, prix estimé)</th></tr>
+              <tr><td>Samedi matin</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Samedi après-midi</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Samedi soir (dîner)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Dimanche matin</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Dimanche après-midi</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 2.1</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai proposé 3 activités adaptées à des enfants de 8 et 12 ans</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai recommandé un restaurant pour le dîner</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai informé la famille des services de l'hôtel adaptés</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété le programme week-end (annexe B1)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION 2.2 -->
+    <div class="mission p2">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M2</span>
+        <div>
+          <h3>La réservation par téléphone – Prendre une réservation</h3>
+          <div class="sub">Jeu de rôle · Téléphone professionnel · Prise de réservation</div>
+        </div>
+        <span class="mission-tag">Téléphone pro</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Le téléphone de la réception sonne. Tu décroches. C'est <strong>Mme Sophie Renard</strong>, responsable RH d'une entreprise de Remiremont. Elle souhaite réserver des chambres pour un séminaire.</p>
+            <div class="bubble">"Bonjour, je voudrais réserver des chambres pour un séminaire de 2 jours. On sera 12 personnes, du 15 au 17 avril. Est-ce que vous avez de la disponibilité ?"</div>
+            <p style="margin-top:8px;">Tu dois gérer cet appel de façon professionnelle, recueillir toutes les informations nécessaires et lui proposer les services adaptés.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Décrocher avec la formule téléphonique professionnelle de l'hôtel (Ressource 8).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Poser les 6 questions nécessaires pour compléter la fiche de réservation (Ressource 9).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Présenter les salles de séminaire de l'hôtel comme atout supplémentaire.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 4 :</strong> Conclure l'appel avec une formule professionnelle.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 5 :</strong> Compléter l'annexe B2 : la fiche de réservation téléphonique.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 8 – La communication téléphonique professionnelle</div>
+            <ul>
+              <li>Décrocher avant la 3e sonnerie</li>
+              <li>Formule d'accueil : "Best Western La Fayette, bonjour, [prénom] à l'appareil, que puis-je faire pour vous ?"</li>
+              <li>Sourire au téléphone (ça s'entend !)</li>
+              <li>Parler clairement, pas trop vite, articuler</li>
+              <li>Répéter et reformuler les informations importantes</li>
+              <li>Conclure : "Je vous remercie de votre appel, à bientôt Madame Renard."</li>
+            </ul>
+          </div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 9 – Les 6 infos à recueillir pour une réservation groupe</div>
+            <ul>
+              <li>1. Nom et coordonnées du contact (nom, téléphone, email)</li>
+              <li>2. Nombre de personnes</li>
+              <li>3. Dates d'arrivée et de départ</li>
+              <li>4. Type de chambres souhaitées (simple, double…)</li>
+              <li>5. Petit-déjeuner inclus ou non</li>
+              <li>6. Besoins spécifiques (salle de réunion, repas de groupe, facturation entreprise…)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe B2 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe B2 – Fiche de réservation téléphonique</div>
+            <table class="annexe-table">
+              <tr><th>Information</th><th>Réponse recueillie</th></tr>
+              <tr><td>Nom du contact</td><td>Mme Sophie Renard</td></tr>
+              <tr><td>Entreprise</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Téléphone / Email</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Nombre de personnes</td><td>12</td></tr>
+              <tr><td>Date d'arrivée</td><td>15 avril</td></tr>
+              <tr><td>Date de départ</td><td>17 avril</td></tr>
+              <tr><td>Type de chambres demandées</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Petit-déjeuner souhaité ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Salle de séminaire nécessaire ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Facturation entreprise ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Formule de conclusion utilisée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 2.2</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai décroché avec la formule professionnelle de l'hôtel</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai posé les 6 questions nécessaires</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai présenté les salles de séminaire comme atout</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai conclu l'appel avec une formule adaptée</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété la fiche de réservation (annexe B2)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION 2.3 -->
+    <div class="mission p2">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M3</span>
+        <div>
+          <h3>La demande spéciale – Organiser un anniversaire surprise</h3>
+          <div class="sub">Coordination interne · Demande personnalisée · Service VIP</div>
+        </div>
+        <span class="mission-tag">Service personnalisé</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Un client (M. Arnaud Duval) vient discrètement à la réception pendant que sa femme est au spa. Il chuchote :</p>
+            <div class="bubble">"C'est l'anniversaire de ma femme ce soir. Je voudrais lui faire une surprise dans la chambre… des fleurs, une bouteille de champagne, et si possible un petit gâteau avec une bougie. C'est possible ?"</div>
+            <p style="margin-top:8px;">Tu dois coordonner cette demande avec les différents services de l'hôtel (restaurant, étage) et t'assurer que tout sera prêt pour 20h00.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Rassure M. Duval et confirme que c'est possible ("Avec plaisir, nous allons tout organiser pour vous.").</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Identifie les 3 services internes à contacter (Ressource 10) et note ce que tu dois leur demander.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Complète l'annexe B3 : le bon de coordination interne.</li>
+            <li><strong>Tâche 4 :</strong> Rédige un petit mot d'anniversaire (3 phrases) au nom de l'hôtel à déposer dans la chambre.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 10 – Les services internes de l'hôtel et leurs rôles</div>
+            <ul>
+              <li><strong>Restaurant / Bar</strong> : champagne, gâteau d'anniversaire, plateau repas</li>
+              <li><strong>Gouvernante (service des étages)</strong> : décoration de la chambre, dépôt des fleurs et du champagne</li>
+              <li><strong>Conciergerie / Réception</strong> : coordination générale, mot personnalisé, suivi de l'heure de dépôt</li>
+              <li>Pour contacter un service interne : appel téléphonique + confirmation écrite sur le bon de coordination</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe B3 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe B3 – Bon de coordination interne</div>
+            <table class="annexe-table">
+              <tr><th>Service contacté</th><th>Ce qui est demandé</th><th>Heure de dépôt</th><th>Validé ? (✓)</th></tr>
+              <tr><td>Restaurant / Bar</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td>Avant 20h00</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Gouvernante (étages)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td>Avant 20h00</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Réception (moi)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+            <div style="margin-top:12px; font-weight:700; color:#5b1f80; font-size:0.88rem;">Mon mot d'anniversaire au nom de l'hôtel :</div>
+            <div style="border:1px dashed #c39bd3; border-radius:8px; padding:12px; margin-top:6px; min-height:70px; background:white; font-size:0.88rem; color:#555;"></div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 2.3</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai rassuré M. Duval avec une formule positive et enthousiaste</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai identifié les 3 services internes à contacter</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété le bon de coordination (annexe B3)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai rédigé un mot d'anniversaire personnalisé (3 phrases minimum)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PÔLE 3 ===== -->
+  <div class="section" id="pole3">
+    <div class="pole-header p3">
+      <div class="pole-number">03</div>
+      <div>
+        <h2>Situations délicates & Gestion des réclamations</h2>
+        <p>Compétences travaillées : gérer une réclamation avec méthode, désamorcer un conflit, répondre à un avis négatif, gérer une situation d'urgence ou inhabituelle à la réception.</p>
+      </div>
+    </div>
+
+    <!-- MISSION 3.1 -->
+    <div class="mission p3">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M1</span>
+        <div>
+          <h3>La chambre décevante – Gérer une réclamation à chaud</h3>
+          <div class="sub">Jeu de rôle · Réclamation · Méthode ECCA</div>
+        </div>
+        <span class="mission-tag">Réclamation</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Il est <strong>21h30</strong>. Un client (M. Bernard, 45 ans) redescend à la réception, visiblement très agacé. Il pose sa clé sur le comptoir avec force.</p>
+            <div class="bubble">"Je suis vraiment déçu ! J'ai payé une chambre supérieure et il y a du bruit dehors, le climatiseur fait un bruit de tracteur, et en plus la vue c'est sur le parking ! Pour ce prix-là, c'est inadmissible ! Je veux être remboursé ou changé de chambre immédiatement !"</div>
+            <p style="margin-top:8px;">Tu es seul(e) à la réception. Tu dois gérer cette réclamation avec calme et professionnalisme en utilisant la méthode ECCA.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Applique la méthode ECCA pour gérer cette réclamation (Ressource 11).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Propose 2 solutions concrètes au client (Ressource 12).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Si tu ne peux pas résoudre seul(e), identifie à qui escalader et comment.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 4 :</strong> Complète l'annexe C1 : la fiche de réclamation de l'hôtel.</li>
+            <li><strong>Tâche 5 :</strong> Rédige le dialogue complet de cette scène (dans l'annexe C1).</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 11 – Méthode ECCA pour gérer une réclamation</div>
+            <ul>
+              <li><strong>E = Écouter</strong> : laisser le client s'exprimer sans l'interrompre, hocher la tête</li>
+              <li><strong>C = Compatir</strong> : "Je comprends votre mécontentement, Monsieur Bernard, et je vous présente nos excuses."</li>
+              <li><strong>C = Clarifier</strong> : "Pour bien comprendre : le bruit vient de l'extérieur, la climatisation est bruyante, et la vue ne correspond pas à vos attentes ?"</li>
+              <li><strong>A = Agir</strong> : proposer une solution immédiate et concrète</li>
+            </ul>
+          </div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 12 – Solutions possibles en cas de réclamation sur la chambre</div>
+            <ul>
+              <li>Proposer un changement de chambre (si disponible) : "Je vais vérifier si une chambre plus calme est disponible ce soir."</li>
+              <li>Offrir un geste commercial : petit-déjeuner offert, accès spa gratuit, réduction sur la nuitée</li>
+              <li>Contacter la maintenance pour le climatiseur</li>
+              <li>Si situation non résolue → appeler le responsable de nuit ou le chef de réception</li>
+              <li>Toujours : remercier le client de vous avoir signalé le problème</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe C1 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe C1 – Fiche de réclamation hôtelière</div>
+            <table class="annexe-table">
+              <tr><th>Champ</th><th>À compléter</th></tr>
+              <tr><td>Date et heure</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Nom du client</td><td>M. Bernard</td></tr>
+              <tr><td>Numéro de chambre</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Nature de la réclamation</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Étape E – Ce que j'ai fait (écoute)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Étape C – Formule d'empathie utilisée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Étape C – Reformulation du problème</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Solution 1 proposée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Solution 2 proposée</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Escalade nécessaire ? À qui ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Résultat final (client satisfait ?)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 3.1</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai laissé M. Bernard s'exprimer sans l'interrompre</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai utilisé une formule d'empathie sincère</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai reformulé le problème pour le clarifier</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai proposé 2 solutions concrètes</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Je suis resté(e) calme et professionnel(le) du début à la fin</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété la fiche de réclamation (annexe C1)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION 3.2 -->
+    <div class="mission p3">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M2</span>
+        <div>
+          <h3>Situation d'urgence – Un client se sent mal</h3>
+          <div class="sub">Procédure d'urgence · Sang-froid · Coordination</div>
+        </div>
+        <span class="mission-tag">Urgence</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Il est <strong>23h10</strong>. Tu es de permanence à la réception. Le téléphone intérieur sonne : c'est la chambre 318. Une voix de femme affolée dit :</p>
+            <div class="bubble">"Vite ! Mon mari… il a un malaise, il est tout pâle, il respire mal… je sais pas quoi faire !"</div>
+            <p style="margin-top:8px;">Tu dois garder ton calme, suivre la procédure d'urgence et coordonner les secours. C'est une situation rare mais qui peut arriver dans tout établissement recevant du public.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Rassure immédiatement la cliente au téléphone avec une formule calme et rassurante.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Applique les 5 étapes de la procédure d'urgence de l'hôtel (Ressource 13).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 3 :</strong> Complète l'annexe C2 : le rapport d'incident.</li>
+            <li><strong>Tâche 4 :</strong> Réponds aux questions : que dis-tu au 15 (SAMU) ? Quelles informations donnes-tu ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 13 – Procédure d'urgence médicale à la réception</div>
+            <ul>
+              <li><strong>1. Garder son calme</strong> : voix posée, rassurante – "Je m'en occupe immédiatement, restez en ligne."</li>
+              <li><strong>2. Appeler les secours</strong> : composer le 15 (SAMU) ou 18 (pompiers) – donner : adresse exacte de l'hôtel, numéro de chambre, symptômes décrits</li>
+              <li><strong>3. Prévenir le responsable</strong> : appeler le responsable de nuit ou le directeur</li>
+              <li><strong>4. Envoyer quelqu'un guider les secours</strong> : se poster à l'entrée pour les accueillir et les guider directement à la chambre</li>
+              <li><strong>5. Rédiger un rapport d'incident</strong> : noter l'heure, les faits, les actions menées</li>
+              <li>⚠️ Ne jamais quitter son poste sans avoir prévenu un collègue</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe C2 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe C2 – Rapport d'incident</div>
+            <table class="annexe-table">
+              <tr><th>Champ</th><th>À compléter</th></tr>
+              <tr><td>Date et heure de l'incident</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Chambre concernée</td><td>318</td></tr>
+              <tr><td>Description de la situation</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Secours appelés (numéro + heure)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Informations données aux secours</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Responsable prévenu (nom + heure)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Actions menées à la réception</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>Signature de la personne de permanence</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 3.2</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai gardé mon calme et rassuré la cliente au téléphone</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai appelé les secours (15 ou 18) en premier</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai donné les bonnes informations aux secours (adresse, chambre, symptômes)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai prévenu le responsable de nuit</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété le rapport d'incident (annexe C2)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION 3.3 -->
+    <div class="mission p3">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M3</span>
+        <div>
+          <h3>L'avis négatif en ligne – Répondre sur TripAdvisor</h3>
+          <div class="sub">Communication écrite · E-réputation · Image de l'établissement</div>
+        </div>
+        <span class="mission-tag">E-réputation</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>M. Thomas Marchal, ton tuteur, t'appelle dans son bureau le matin. Il a repéré un avis négatif laissé cette nuit sur TripAdvisor. Il te demande de rédiger une réponse professionnelle au nom de l'hôtel.</p>
+            <p style="margin-top:8px;"><strong>L'avis reçu :</strong></p>
+            <div class="bubble" style="background:#fff1f2; border-color:#fecdd3;">
+              ⭐⭐☆☆☆ – "Très déçu par mon séjour. La réceptionniste du soir semblait complètement dépassée, elle ne savait pas répondre à mes questions sur le spa et m'a fait attendre 20 minutes pour rien. Pour un 4 étoiles, le service laisse vraiment à désirer. Je ne reviendrai pas." – Michel D., Paris
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Lis la Ressource 14 sur les règles de réponse à un avis négatif en ligne.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 2 :</strong> Rédige dans l'annexe C3 une réponse professionnelle (8 à 12 lignes) au nom du Best Western La Fayette.</li>
+            <li><strong>Tâche 3 :</strong> Vérifie ta réponse avec la grille d'autoévaluation avant de la soumettre à M. Marchal.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+            <li><strong>Tâche 4 (bonus) :</strong> Liste 3 actions que l'hôtel pourrait mettre en place pour éviter ce type de situation à l'avenir.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réponse à cette tâche..."></div>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 14 – Répondre à un avis négatif : les 7 règles d'or</div>
+            <ul>
+              <li><strong>1.</strong> Toujours répondre, même aux avis injustes</li>
+              <li><strong>2.</strong> Remercier pour le retour : "Merci d'avoir pris le temps de nous laisser un commentaire"</li>
+              <li><strong>3.</strong> S'excuser pour l'expérience vécue sans admettre de faute directe</li>
+              <li><strong>4.</strong> Ne jamais attaquer ni se défendre de façon agressive</li>
+              <li><strong>5.</strong> Expliquer sans se justifier excessivement</li>
+              <li><strong>6.</strong> Proposer un contact direct : "N'hésitez pas à nous contacter directement au 03 29 81 15 15"</li>
+              <li><strong>7.</strong> Signer : "Thomas Marchal, Chef de Réception, Best Western Plus La Fayette – Épinal"</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe C3 – À compléter</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe C3 – Ma réponse TripAdvisor (8 à 12 lignes)</div>
+            <table class="annexe-table">
+              <tr><th>Ma réponse professionnelle au nom de l'hôtel</th></tr>
+              <tr><td style="height:220px; vertical-align:top; padding:12px;" class="editable" contenteditable="true" data-placeholder="Rédigez votre réponse ici..."></td></tr>
+            </table>
+            <div style="margin-top:12px; font-weight:700; color:#5b1f80; font-size:0.88rem;">Mes 3 actions préventives (tâche bonus) :</div>
+            <table class="annexe-table" style="margin-top:6px;">
+              <tr><th>#</th><th>Action à mettre en place</th></tr>
+              <tr><td>1</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>2</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+              <tr><td>3</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Saisissez votre réponse ici..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 3.3</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>Ma réponse commence par remercier l'auteur de l'avis</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Je reconnais l'expérience négative sans agressivité</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Je propose un contact direct pour résoudre la situation</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Mon texte est sans faute d'orthographe majeure</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Ma réponse est signée au nom de l'hôtel avec le nom du responsable</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai proposé 3 actions préventives (tâche bonus)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Rappel :</strong> Les éléments fictifs dans ce scénario (noms des clients, dialogues, M. Thomas Marchal comme tuteur fictif) ont été créés uniquement à des fins pédagogiques. Les données vérifiées (adresse, téléphone, classement 4 étoiles, services, salles de réunion, horaires restaurant) sont issues de epinalhotellafayette.com, booking.com et tripadvisor.fr (2024-2025).
+    </div>
+  </div>
+  <!-- ===== PÔLE 4 LAFAYETTE ===== -->
+  <div class="section" id="pole4">
+    <div class="pole-header p4">
+      <div class="pole-number">04</div>
+      <div>
+        <h2>Éco-Droit – Contrat de travail & Convention collective HCR</h2>
+        <p>Compétences travaillées : analyser un contrat de travail (CDI/CDD), identifier les spécificités de la Convention Collective HCR, connaître les droits et obligations du salarié dans l'hôtellerie-restauration, appliquer ces notions à des situations concrètes à l'hôtel.</p>
+      </div>
+    </div>
+
+    <!-- MISSION 4.1 -->
+    <div class="mission p4">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M1</span>
+        <div>
+          <h3>Mon contrat à l'hôtel – Je comprends mes droits et obligations</h3>
+          <div class="sub">Éco-Droit · Contrat de travail · Convention Collective HCR · Droits du consommateur</div>
+        </div>
+        <span class="mission-tag">Éco-Droit</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte professionnel</div>
+          <div class="context-box">
+            <p>Après quelques semaines de stage, M. Thomas Marchal te convoque dans son bureau pour un point pédagogique :</p>
+            <div class="bubble">"Tu vas bientôt chercher ton premier emploi dans l'hôtellerie. Il faut que tu connaisses tes droits ! Je t'ai préparé des documents à analyser. L'hôtellerie a ses propres règles via la Convention Collective HCR – c'est important de les connaître."</div>
+            <p style="margin-top:8px;">Tu dois analyser des contrats fictifs, répondre à des questions sur la Convention Collective HCR et traiter un cas pratique lié aux droits d'un client de l'hôtel.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Analyse les deux contrats fictifs (Annexe E1) : identifie le type, les mentions présentes et manquantes.</li>
+            <li><strong>Tâche 2 :</strong> Réponds aux questions sur la Convention Collective HCR (Annexe E2).</li>
+            <li><strong>Tâche 3 :</strong> Analyse le cas pratique d'un client lésé (Annexe E3) : quelle garantie peut-il invoquer ?</li>
+            <li><strong>Tâche 4 :</strong> Complète le tableau de synthèse CCN HCR vs Code du travail (Annexe E4).</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources fournies</div>
+          <div class="ressource-item">
+            <div class="res-title">⚖️ Ressource ED1 – Le contrat de travail : l'essentiel (sources : service-public.fr, Code du travail)</div>
+            <ul>
+              <li><strong>CDI</strong> : forme normale et générale du contrat – pas de date de fin – peut être oral mais généralement écrit</li>
+              <li><strong>CDD</strong> : contrat d'exception – obligatoirement écrit – remis dans les 2 jours ouvrables suivant l'embauche – motif obligatoire</li>
+              <li><strong>3 éléments constitutifs :</strong> prestation de travail + rémunération + lien de subordination</li>
+              <li><strong>CDD non signé = CDI</strong> (Cour de cassation, 22 mai 2024, pourvoi n°22-11.623)</li>
+              <li><strong>Requalification en CDI</strong> si mentions obligatoires absentes → indemnité minimum 1 mois de salaire</li>
+            </ul>
+          </div>
+          <div class="ressource-item">
+            <div class="res-title">⚖️ Ressource ED2 – La Convention Collective HCR (sources : Légifrance IDCC 1979, payfit.com, legalstart.fr 2024-2025)</div>
+            <ul>
+              <li><strong>Qu'est-ce qu'une convention collective ?</strong> Accord écrit négocié entre employeurs et syndicats de salariés d'un secteur – adapte le droit du travail aux spécificités du secteur – toujours au moins aussi favorable que le Code du travail</li>
+              <li><strong>CCN HCR</strong> (IDCC 1979, du 30 avril 1997) : s'applique à tous les hôtels, cafés, restaurants en France – environ 800 000 salariés concernés</li>
+              <li><strong>Durée du travail HCR :</strong> 39 heures/semaine (au lieu de 35h légales) – heures supplémentaires majorées dès la 36e heure : +10% de la 36e à la 39e h, +20% de la 40e à la 43e h, +50% au-delà de la 44e h</li>
+              <li><strong>Congés payés :</strong> 5 semaines légales – période de prise fixée entre le 1er mai et le 31 octobre</li>
+              <li><strong>Repos hebdomadaire :</strong> 2 jours de repos par semaine obligatoires (consécutifs ou non) – pas forcément le dimanche</li>
+              <li><strong>Avantage en nature repas :</strong> obligation pour l'employeur de nourrir le salarié ou de lui verser une indemnité repas</li>
+              <li><strong>Jours fériés :</strong> salariés ayant plus d'1 an d'ancienneté = 10 jours fériés garantis dont 6 jours fixes</li>
+              <li><strong>Nouveau depuis 2025 :</strong> avenant n°34 du 19/06/2024 – congé rémunéré enfant malade : 3 jours/an en cas d'hospitalisation d'un enfant de moins de 16 ans</li>
+              <li><strong>Période d'essai HCR :</strong> Ouvriers/employés = 2 mois renouvelable 1 fois ; Agents de maîtrise = 3 mois renouvelable 1 fois</li>
+            </ul>
+          </div>
+          <div class="ressource-item">
+            <div class="res-title">⚖️ Ressource ED3 – Responsabilité de l'hôtelier et droits du client (sources : Code civil, Code du tourisme)</div>
+            <ul>
+              <li><strong>Responsabilité de l'hôtelier :</strong> l'hôtel est responsable des objets déposés par les clients (art. 1952 et suivants Code civil) – responsabilité limitée ou totale selon les cas</li>
+              <li><strong>Garantie légale de conformité :</strong> 2 ans – s'applique si le service rendu ne correspond pas à ce qui était prévu (ex: chambre commandée ≠ chambre reçue)</li>
+              <li><strong>Droit de rétractation :</strong> 14 jours pour les réservations en ligne (directive européenne, art. L.221-18 Code de la consommation) – sauf si séjour à date fixe (exception)</li>
+              <li><strong>RGPD :</strong> les données personnelles des clients (nom, email, CB) sont protégées – doivent être utilisées uniquement pour la prestation commandée</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe E1 – Deux contrats fictifs à analyser</div>
+          <div class="annexe-box">
+            <div class="ann-title">Contrat A – Réceptionniste (fictif – usage pédagogique)</div>
+            <div style="background:white;border:1px solid #d8b4fe;border-radius:8px;padding:14px 18px;font-size:0.88rem;margin-bottom:12px;">
+              <strong>CONTRAT A</strong><br>
+              Entre : Best Western La Fayette (employeur) et Mme Clara Petit (salariée)<br>
+              Poste : Réceptionniste<br>
+              Date de début : 1er septembre 2025<br>
+              Durée : non précisée<br>
+              Rémunération : 1 823 € brut mensuel (SMIC 2026)<br>
+              Convention collective : HCR<br>
+              Durée du travail : 39h/semaine<br>
+              <em>(Pas de date de fin. Pas de motif de recours mentionné.)</em>
+            </div>
+            <div class="ann-title">Contrat B – Réceptionniste de nuit saison estivale (fictif – usage pédagogique)</div>
+            <div style="background:white;border:1px solid #d8b4fe;border-radius:8px;padding:14px 18px;font-size:0.88rem;">
+              <strong>CONTRAT B</strong><br>
+              Entre : Best Western La Fayette (employeur) et M. Lucas Bernard (salarié)<br>
+              Poste : Réceptionniste de nuit – accroissement temporaire d'activité saison estivale<br>
+              Date de début : 1er juillet 2025 – Date de fin : 31 août 2025<br>
+              Rémunération : 1 900 € brut mensuel<br>
+              Convention collective : HCR<br>
+              Durée du travail : 39h/semaine<br>
+              <em>(Motif indiqué : accroissement temporaire d'activité. Durée précisée.)</em>
+            </div>
+            <div style="margin-top:14px;">
+            <table class="annexe-table">
+              <tr><th>Question</th><th>Contrat A</th><th>Contrat B</th></tr>
+              <tr><td>Type de contrat (CDI ou CDD ?)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>Mentions obligatoires présentes</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>Mentions manquantes</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>Risque juridique éventuel ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe E2 – Questions sur la Convention Collective HCR</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe E2 – Réponds aux questions suivantes</div>
+            <table class="annexe-table">
+              <tr><th>#</th><th>Question</th><th>Ta réponse</th></tr>
+              <tr><td>1</td><td>Qu'est-ce qu'une convention collective ? À quoi sert-elle ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>2</td><td>Quelle est la durée légale du travail dans l'hôtellerie selon la CCN HCR ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>3</td><td>À partir de quelle heure commence-t-on à compter des heures supplémentaires en HCR ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>4</td><td>Un hôtel peut-il imposer à ses employés de travailler le dimanche sans repos compensateur ? Justifie.</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>5</td><td>Quel avantage en nature est obligatoire pour les salariés HCR ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>6</td><td>Quelle nouveauté la CCN HCR a-t-elle introduite en 2025 concernant les enfants malades ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe E3 – Cas pratique : droits du client</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe E3 – M. Leroy a réservé une suite… et reçu une chambre standard</div>
+            <div style="background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:12px;font-size:0.91rem;">
+              <strong>Situation :</strong> M. Leroy a réservé et payé en ligne une <strong>suite junior à 180€/nuit</strong> pour 2 nuits via le site de l'hôtel. En arrivant, la réception lui remet une clé de chambre standard (120€/nuit). Le réceptionniste explique qu'il n'y a "plus de suite disponible". M. Leroy est furieux et demande ses droits.
+            </div>
+            <table class="annexe-table">
+              <tr><th>Question</th><th>Ta réponse</th></tr>
+              <tr><td>1. Le client a-t-il un droit à obtenir ce qu'il a payé ? Sur quel fondement ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>2. Quelle garantie légale peut invoquer M. Leroy ? (conformité ou vices cachés ?)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>3. Quelles solutions l'hôtel doit-il lui proposer ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>4. Si l'hôtel refuse, vers qui M. Leroy peut-il se tourner ?</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe E4 – Tableau de synthèse : CCN HCR vs Code du travail</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe E4 – Compare les règles du Code du travail et de la CCN HCR</div>
+            <table class="annexe-table">
+              <tr><th>Thème</th><th>Code du travail (règle générale)</th><th>CCN HCR (règle spécifique hôtellerie)</th></tr>
+              <tr><td>Durée hebdomadaire de travail</td><td style="color:#6b6b6b;font-style:italic;">35 heures</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>Début des heures supplémentaires</td><td style="color:#6b6b6b;font-style:italic;">Dès la 36e heure</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>Repos hebdomadaire</td><td style="color:#6b6b6b;font-style:italic;">1 jour (généralement dimanche)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>Repas du salarié</td><td style="color:#6b6b6b;font-style:italic;">Non prévu par le Code</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>Période d'essai (employé)</td><td style="color:#6b6b6b;font-style:italic;">2 mois (CDI)</td><td class="ligne-vide editable" contenteditable="true" data-placeholder="Votre réponse..."></td></tr>
+              <tr><td>La CCN est-elle plus ou moins favorable que le Code ?</td><td colspan="2" class="ligne-vide editable" contenteditable="true" data-placeholder="Explique ta réponse..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Grille d'autoévaluation – Mission 4.1</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Ce que j'ai fait</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Partiel.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai correctement identifié le type de contrat A et B</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai identifié les mentions manquantes éventuelles</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai répondu aux 6 questions sur la CCN HCR (annexe E2)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai analysé le cas de M. Leroy et identifié ses droits (annexe E3)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété le tableau de synthèse CCN HCR vs Code du travail (annexe E4)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai expliqué la différence entre CCN HCR et Code du travail général</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+
+        <div class="disclaimer">
+          ⚠️ Sources juridiques utilisées : Légifrance (CCN HCR IDCC 1979, art. 1952 Code civil, art. L.221-18 Code de la consommation), service-public.fr (vérifié 2024), payfit.com, legalstart.fr (2024-2025), Cour de cassation (22 mai 2024, pourvoi n°22-11.623). Les contrats des annexes E1 sont entièrement fictifs et créés à des fins pédagogiques.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function toggleMission(header) {
+    header.parentElement.classList.toggle('open');
+  }
+  function savePDF() {
+    // Ouvre la boîte de dialogue impression avec titre personnalisé
+    var oldTitle = document.title;
+    document.title = "Scenario_" + oldTitle.replace(/[^a-zA-Z0-9]/g,"_");
+    window.print();
+    document.title = oldTitle;
+  }
+  function check(btn, type) {
+    btn.closest('.check-cell').querySelectorAll('.check-btn').forEach(b => b.classList.remove('oui','part','non'));
+    btn.classList.toggle(type);
+  }
+</script>
+</body>
+</html>
